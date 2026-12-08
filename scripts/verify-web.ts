@@ -28,10 +28,24 @@ await context.route('**/v1/assistance/suggestions', async (route) => {
   });
 });
 
+await context.route('**/v1/generation/react', async (route) => {
+  await route.fulfill({
+    status: 200,
+    contentType: 'application/zip',
+    headers: { 'Content-Disposition': 'attachment; filename="cadastro-de-cliente-react.zip"' },
+    body: 'formgen-test-archive',
+  });
+});
+
 try {
   const desktop = await context.newPage();
-  await desktop.goto(baseUrl, { waitUntil: 'networkidle' });
+  await desktop.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+  await desktop.getByRole('heading', { name: 'FormGen', exact: true }).waitFor();
   await desktop.getByRole('heading', { name: 'Cadastro de Cliente' }).waitFor();
+
+  await desktop.screenshot({
+    path: path.join(outputDirectory, 'formgen-docs-desktop.png'),
+  });
 
   const downloadPromise = desktop.waitForEvent('download');
   await desktop.getByRole('button', { name: 'Baixar React' }).click();
@@ -52,9 +66,8 @@ try {
     throw new Error(`Violações de acessibilidade no painel de IA: ${summary}`);
   }
 
-  await desktop.screenshot({
+  await desktop.locator('.playground-shell').screenshot({
     path: path.join(outputDirectory, 'formgen-ai-suggestions.png'),
-    fullPage: true,
   });
 
   await desktop.getByRole('button', { name: 'Aplicar selecionadas' }).click();
@@ -89,9 +102,8 @@ try {
     );
   }
 
-  await desktop.screenshot({
+  await desktop.locator('.playground-shell').screenshot({
     path: path.join(outputDirectory, 'formgen-desktop.png'),
-    fullPage: true,
   });
 
   const editor = desktop.locator('.cm-content');
@@ -101,8 +113,9 @@ try {
 
   const mobile = await context.newPage();
   await mobile.setViewportSize({ width: 390, height: 844 });
-  await mobile.goto(baseUrl, { waitUntil: 'networkidle' });
+  await mobile.goto(baseUrl, { waitUntil: 'domcontentloaded' });
   await mobile.getByRole('heading', { name: 'Cadastro de Cliente' }).waitFor();
+  await mobile.locator('#playground').scrollIntoViewIfNeeded();
   await mobile.getByRole('button', { name: 'Sugerir com IA' }).click();
   await mobile.getByRole('heading', { name: 'Sugestões da IA' }).waitFor();
 
@@ -113,11 +126,14 @@ try {
 
   await mobile.screenshot({
     path: path.join(outputDirectory, 'formgen-mobile.png'),
-    fullPage: true,
   });
 
-  console.log('Verificação web concluída: ZIP, IA, desktop, celular, JSON, erros e foco.');
+  console.log(
+    'Verificação web concluída: documentação, ZIP, IA, desktop, celular, JSON, erros e foco.',
+  );
 } finally {
   await context.close();
   await browser.close();
 }
+
+process.exit(0);

@@ -13,7 +13,7 @@ Nesta primeira versão, o projeto implementa:
 - validações sintáticas e semânticas;
 - geração de um JSON intermediário;
 - geração estática de formulários e componentes React via TypeScript AST;
-- editor web da DSL com validação e pré-visualização em tempo real;
+- site de documentação com playground da DSL, validação e pré-visualização em tempo real;
 - assistência de IA para sugerir descrições, textos de ajuda e placeholders ausentes;
 - download em ZIP dos componentes React prontos para uso;
 - CLI com os comandos compile, validate e generate.
@@ -120,9 +120,10 @@ nem no pacote npm.
 npm run web:dev
 ```
 
-A interface fica disponível em `http://127.0.0.1:5173/` e oferece prévia responsiva,
-visualização do JSON, exemplos, revisão das sugestões da IA e download dos arquivos React
-em ZIP. O ZIP inclui os arquivos de produção, a DSL utilizada e instruções de instalação.
+A interface fica disponível em `http://127.0.0.1:5173/` e reúne a documentação do pacote com
+um playground que oferece prévia responsiva, visualização do JSON, exemplos, revisão das sugestões
+da IA e download dos arquivos React em ZIP. O ZIP inclui os arquivos de produção, a DSL utilizada
+e instruções de instalação.
 
 A IA só pode preencher lacunas identificadas pelo FormGen. Campos, rótulos, tipos,
 obrigatoriedade e regras de validação não podem ser alterados pela resposta do modelo.

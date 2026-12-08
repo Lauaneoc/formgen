@@ -62,28 +62,32 @@ function FieldControl({ field, error }: { field: FormField; error?: string }) {
   };
 
   return (
-    <div
-      className={`preview-field${field.domainType === 'checkbox' ? ' preview-field--checkbox' : ''}`}
-    >
+    <div className="preview-field mb-5">
       {field.domainType === 'checkbox' ? (
-        <div className="checkbox-row">
-          <input {...common} type="checkbox" defaultChecked={Boolean(field.defaultValue)} />
-          <label htmlFor={controlId}>
+        <div className="checkbox-row flex items-start gap-2.5">
+          <input
+            className="mt-px size-[18px] shrink-0 accent-[#1b7460]"
+            {...common}
+            type="checkbox"
+            defaultChecked={Boolean(field.defaultValue)}
+          />
+          <label className="m-0 leading-relaxed" htmlFor={controlId}>
             {field.label} {field.required && <span aria-hidden="true">*</span>}
           </label>
         </div>
       ) : (
         <>
-          <label htmlFor={controlId}>
+          <label className="mb-2 block text-[13px] font-bold text-[#28332e]" htmlFor={controlId}>
             {field.label} {field.required && <span aria-hidden="true">*</span>}
           </label>
           {field.helpText && (
-            <p className="field-help" id={helpId}>
+            <p className="field-help -mt-1 mb-2 text-xs leading-relaxed text-[#68716c]" id={helpId}>
               {field.helpText}
             </p>
           )}
           {field.domainType === 'textarea' ? (
             <textarea
+              className="min-h-24 w-full rounded-[5px] border border-[#aeb6b1] bg-white px-3 py-2.5 text-[15px] text-[#202522] shadow-sm focus:border-[#1b7460] focus:outline-2 focus:outline-offset-1 focus:outline-[#1b7460] aria-invalid:border-[#b43d34] aria-invalid:outline aria-invalid:outline-[#b43d34]"
               {...common}
               defaultValue={String(field.defaultValue ?? '')}
               placeholder={field.placeholder}
@@ -91,7 +95,11 @@ function FieldControl({ field, error }: { field: FormField; error?: string }) {
               maxLength={field.maxLength}
             />
           ) : field.domainType === 'selecao' ? (
-            <select {...common} defaultValue={String(field.defaultValue ?? '')}>
+            <select
+              className="min-h-[42px] w-full rounded-[5px] border border-[#aeb6b1] bg-white px-3 py-2.5 text-[15px] text-[#202522] shadow-sm focus:border-[#1b7460] focus:outline-2 focus:outline-offset-1 focus:outline-[#1b7460] aria-invalid:border-[#b43d34] aria-invalid:outline aria-invalid:outline-[#b43d34]"
+              {...common}
+              defaultValue={String(field.defaultValue ?? '')}
+            >
               <option value="">Selecione</option>
               {field.options?.map((option) => (
                 <option key={option} value={option}>
@@ -101,6 +109,7 @@ function FieldControl({ field, error }: { field: FormField; error?: string }) {
             </select>
           ) : (
             <input
+              className="min-h-[42px] w-full rounded-[5px] border border-[#aeb6b1] bg-white px-3 py-2.5 text-[15px] text-[#202522] shadow-sm focus:border-[#1b7460] focus:outline-2 focus:outline-offset-1 focus:outline-[#1b7460] aria-invalid:border-[#b43d34] aria-invalid:outline aria-invalid:outline-[#b43d34]"
               {...common}
               type={field.htmlType}
               defaultValue={String(field.defaultValue ?? '')}
@@ -114,7 +123,10 @@ function FieldControl({ field, error }: { field: FormField; error?: string }) {
         </>
       )}
       {error && (
-        <p className="field-error" id={errorId}>
+        <p
+          className="field-error mt-1.5 mb-0 text-xs leading-relaxed font-semibold text-[#a1322b]"
+          id={errorId}
+        >
           {error}
         </p>
       )}
@@ -145,21 +157,40 @@ export function PreviewForm({ definition }: PreviewFormProps) {
   }
 
   return (
-    <form className="preview-form" onSubmit={handleSubmit} noValidate aria-label={definition.name}>
-      <header className="form-heading">
-        <h1>{definition.name}</h1>
-        {definition.description && <p>{definition.description}</p>}
+    <form
+      className="preview-form mx-auto max-w-[620px]"
+      onSubmit={handleSubmit}
+      noValidate
+      aria-label={definition.name}
+    >
+      <header className="form-heading mb-6 border-b border-[#dfe3e0] pb-5">
+        <h1 className="m-0 text-2xl leading-tight font-bold text-[#18231e] max-sm:text-[21px]">
+          {definition.name}
+        </h1>
+        {definition.description && (
+          <p className="mt-2 mb-0 text-[13px] leading-relaxed text-[#5c6761]">
+            {definition.description}
+          </p>
+        )}
       </header>
 
       {Object.keys(errors).length > 0 && (
-        <section className="error-summary" role="alert" aria-labelledby="error-summary-title">
-          <h2 id="error-summary-title">Revise os campos indicados</h2>
-          <ul>
+        <section
+          className="error-summary mb-[22px] border-l-4 border-[#b43d34] bg-[#fff2ef] px-4 py-3.5 text-[#792a24]"
+          role="alert"
+          aria-labelledby="error-summary-title"
+        >
+          <h2 className="mt-0 mb-2 text-sm font-bold" id="error-summary-title">
+            Revise os campos indicados
+          </h2>
+          <ul className="m-0 pl-5 text-xs">
             {definition.fields.map(
               (field) =>
                 errors[field.id] && (
                   <li key={field.id}>
-                    <a href={`#preview-${field.id}`}>{errors[field.id]}</a>
+                    <a className="text-inherit underline" href={`#preview-${field.id}`}>
+                      {errors[field.id]}
+                    </a>
                   </li>
                 ),
             )}
@@ -173,12 +204,18 @@ export function PreviewForm({ definition }: PreviewFormProps) {
         ))}
       </div>
 
-      <button className="submit-button" type="submit">
+      <button
+        className="submit-button mt-1 min-h-[42px] rounded-[5px] border border-[#105443] bg-[#176b58] px-[18px] py-2.5 font-bold text-white hover:bg-[#105b49] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#e6a147]"
+        type="submit"
+      >
         {definition.submitButton.text}
       </button>
 
       {submitted && (
-        <p className="submit-success" role="status">
+        <p
+          className="submit-success mt-4 mb-0 flex items-center gap-2 text-[13px] font-semibold text-[#17644e]"
+          role="status"
+        >
           <CheckCircle2 aria-hidden="true" size={18} /> Formulário validado com sucesso.
         </p>
       )}
